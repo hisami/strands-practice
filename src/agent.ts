@@ -65,7 +65,7 @@ async function main() {
 	const agentWithoutTools = new Agent({ model });
 	const agentWithTools = new Agent({
 		systemPrompt:
-			"You are a helpful assistant that provides weather information using the get_weather tool. Always Inform the user if you run tools.",
+			"あなたは、get_weather ツールを使って天気情報を提供する役立つアシスタントです。ツールを実行した場合は、常にユーザーに知らせてください。全ての応答を日本語で行ってください。",
 		model,
 		tools: [weatherTool],
 	});
@@ -85,7 +85,7 @@ async function main() {
 	await runInvoke(
 		"2: Invocation that uses a tool",
 		agentWithTools,
-		"What is the weather in Toronto? Use the weather tool.",
+		"What is the weather in Kyoto? Use the weather tool.",
 	);
 
 	const streamingAgentWithTools = new Agent({
